@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Souna Perfume</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Raleway:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Raleway', sans-serif;
+      background-color: #ffe6f0;
+      color: #4b2e2e;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 🔹 Sliding Background */
+    .background-slider {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+      z-index: -2; /* behind overlay and content */
+    }
+
+    /* 🔹 Overlay for readability */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 230, 240, 0.75); /* light tint */
+      z-index: -1;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px 0;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      height: 120px;
+    }
+
+    .brand-name {  
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Great Vibes', cursive;
+      font-size: 120px;
+      color: #99004d;
+      font-weight: normal;
+      text-shadow:
+        3px 3px 4px rgba(0, 0, 0, 0.3),
+        1px 1px 2px rgba(153, 0, 77, 0.3);
+      animation: fadeSlideDown 2s ease-in-out both;
+    }
+
+    @keyframes fadeSlideDown {
+      0% { opacity: 0; transform: translate(-50%, -40px); }
+      100% { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    nav {
+      margin-top: 200px;
+      text-align: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 30px;
+      transition: background 0.3s, color 0.3s;
+      display: inline-block;
+    }
+
+    nav a:nth-child(1) { background-color: #8B004D; color: white; }
+    nav a:nth-child(2) { background-color: #c71585; color: white; }
+    nav a:nth-child(3) { background-color: #8B4513; color: white; }
+    nav a:nth-child(4) { background-color: #d4af37; color: white; }
+    nav a:nth-child(5) { background-color: #e6cba8; color: #4b2e2e; }
+
+    nav a:hover { opacity: 0.85; }
+
+    .welcome-section {
+      text-align: center;
+      max-width: 800px;
+      margin: 60px auto 100px;
+    }
+
+    .welcome-section h2 {
+      font-size: 36px;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: #7a003f;
+      margin-bottom: 20px;
+    }
+
+    .welcome-section p {
+      font-size: 20px;
+      line-height: 1.8;
+      color: #4b2e2e;
+      padding: 0 20px;
+    }
+
+    .nav-buttons {
+      margin-top: 30px;
+      animation: fadeIn 1.5s ease-in-out both;
+    }
+
+    .nav-buttons a {
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      margin: 0 10px;
+      transition: opacity 0.3s;
+    }
+
+    .nav-buttons a.prev { background-color: #8B004D; color: white; }
+    .nav-buttons a.next { background-color: #c71585; color: white; }
+    .nav-buttons a:hover { opacity: 0.85; }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #ffe6f0;
+      color: #8B004D;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 14px;
+      border-top: 1px solid #f2bfd6;
+    }
+
+    @media (max-width: 768px) {
+      .brand-name { font-size: 48px; top: 25px; }
+      .logo { height: 60px; }
+      nav a { font-size: 14px; margin: 5px; padding: 8px 12px; }
+      .welcome-section h2 { font-size: 24px; }
+      .welcome-section p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background slider -->
+  <div class="background-slider"></div>
+  <!-- Overlay for readability -->
+  <div class="overlay"></div>
+
+  <!-- Header with Logo and Brand Name -->
+  <div class="header">
+    <img src="images/logo.png" alt="Souna Logo" class="logo" />
+    <div class="brand-name">Souna Perfume</div>
+  </div>
+  
+  <!-- Navigation Buttons -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <h2>Welcome to Souna Perfume</h2>
+    <p>
+      <span style="color:brown;">
+        Experience the essence of elegance. Discover luxury fragrances made with oud, rose, vanilla, and fruity florals for every season.
+      </span>
+    </p>
+
+    <div class="nav-buttons">
+      <a href="index.html" class="prev">Previous</a>
+      <a href="about.html" class="next">Next</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Souna Perfume. All rights reserved.
+  </footer>
+
+  <!-- Sliding Background JavaScript -->
+  <script>
+    const images = [
+      'images/bg1.jpg',
+      'images/bg2.jpg',
+      'images/bg3.jpg'
+    ];
+
+    let current = 0;
+    const slider = document.querySelector('.background-slider');
+
+    function changeBackground() {
+      slider.style.backgroundImage = `url(${images[current]})`;
+      current = (current + 1) % images.length;
+    }
+
+    // Initial background
+    changeBackground();
+
+    // Change every 5 seconds
+    setInterval(changeBackground, 5000);
+  </script>
+
+</body>
+</html>

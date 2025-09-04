@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Souna Perfume - About</title>
+
+  <!-- Google Font for Elegant Script -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background-color: #fff0f5;
+      color: #4b004f;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 20px 0;
+      position: relative;
+    }
+
+    .logo {
+      position: absolute;
+      left: 30px;
+      top: 15px;
+      height: 120px; /* bigger logo */
+    }
+
+    /* Brand name */
+    .brand-name {  
+      margin-top: 20px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 120px;
+      color: #99004d;
+      font-weight: normal;
+      text-shadow:
+        3px 3px 4px rgba(0, 0, 0, 0.3),
+        1px 1px 2px rgba(153, 0, 77, 0.3);
+      text-align: center;
+      user-select: none;
+      animation: fadeSlideDown 2s ease-in-out both;
+    }
+
+    @keyframes fadeSlideDown {
+      0% { opacity: 0; transform: translateY(-40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Decorative separator with flowers */
+    .separator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 15px auto 25px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .separator::before,
+    .separator::after {
+      content: "🌸"; /* flower emoji */
+      font-size: 20px;
+      margin: 0 10px;
+      color: #8b5e3c;
+    }
+
+    .separator span {
+      flex: 1;
+      height: 3px;
+      background-color: #8b5e3c;
+      border-radius: 2px;
+    }
+
+    /* Content Layout */
+    .content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 20px 80px 30px;
+      gap: 40px;
+      box-sizing: border-box;
+    }
+
+    .text-block {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .text-block h2 {
+      font-size: 34px;
+      color: #8b5e3c;
+      margin-bottom: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .text-block p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #000;
+    }
+
+    .image-placeholder {
+      flex: 1;
+      min-width: 280px;
+      height: 300px;
+      background-color: #fbe2ea;
+      border: 2px dashed #c18295;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-style: italic;
+      color: #b86a84;
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      text-align: center;
+      margin: 30px 0 60px;
+      animation: fadeIn 1.5s ease-in-out both;
+    }
+
+    .nav-buttons a {
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      margin: 0 10px;
+      transition: opacity 0.3s;
+    }
+
+    .nav-buttons a.prev {
+      background-color: #8B004D;
+      color: white;
+    }
+
+    .nav-buttons a.next {
+      background-color: #c71585;
+      color: white;
+    }
+
+    .nav-buttons a:hover {
+      opacity: 0.85;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+	
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 15px;
+      background-color: #ffe6f0;
+      color: #660033;
+      font-size: 14px;
+      border-top: 2px solid #f5c6d6;
+    }
+	
+    /* Responsive */
+    @media (max-width: 900px) {
+      .brand-name {
+        font-size: 70px;
+      }
+
+      .content {
+        flex-direction: column;
+        padding: 30px 20px;
+      }
+
+      .image-placeholder {
+        height: 220px;
+        margin: 20px 0;
+      }
+
+      .logo {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        height: 100px; /* still a bit bigger */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <img src="images/logo.png" alt="Souna Logo" class="logo" />
+    <!-- Brand Name -->
+    <div class="brand-name">Souna Perfume</div>
+    <div class="separator"><span></span></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <div class="text-block">
+      <h2>Our Philosophy</h2>
+      <p>
+        At Souna Perfume, every fragrance is crafted to reflect your unique story — a blend of elegance, passion, and confidence.
+        Our dedication to quality and artistry ensures each scent becomes a lasting expression of your true self.
+        Indulge in the luxury you deserve and find your signature with Souna.
+      </p>
+    </div>
+	
+    <!-- Image in the middle -->
+    <div style="flex:1; min-width:280px; display:flex; align-items:flex-start; justify-content:center; margin-top:40px;">
+      <img src="images/souna-perfum.jpg" alt="Souna Perfume" 
+           style="width:100%; max-height:380px; object-fit:cover; border-radius:18px; box-shadow:0 12px 12px rgba(0,0,0,0.1);">
+    </div>
+
+    <div class="text-block">
+      <h2>Oud Wood</h2>
+      <p>
+        <strong>About Oud:</strong> Revered as the "Wood of the Gods," oud is a rare, rich resin known for its deep, warm, and captivating aroma.
+        It adds an unforgettable depth to every Souna fragrance, evoking mystery and elegance.
+      </p>
+    </div>
+  </div>
+
+    <div class="nav-buttons">
+      <a href="index.html" class="prev">Previous</a>
+      <a href="products.html" class="next">Next</a>
+    </div>
+  </div>
+ 
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Souna Perfume. All rights reserved.
+  </footer>
+
+</body>
+</html>

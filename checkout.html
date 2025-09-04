@@ -1,0 +1,339 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Souna Perfume - Checkout</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #ffe6f0; 
+      color: #4b004f;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .logo { position: absolute; top: 10px; left: 20px; height: 140px; }
+
+    .brand-name {  
+      margin-top: 10px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 120px;
+      color: #99004d;
+      font-weight: normal;
+      text-shadow: 3px 3px 4px rgba(0,0,0,0.3), 1px 1px 2px rgba(153,0,77,0.3);
+      text-align: center;
+      user-select: none;
+      animation: fadeZoomIn 2.5s ease-in-out both;
+    }
+    @keyframes fadeZoomIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(-30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .checkout-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 20px auto 80px; /* add bottom room above fixed footer */
+    }
+
+    .checkout-form, .order-summary {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(153,0,77,0.2);
+    }
+
+    .checkout-form h2, .order-summary h2 {
+      color: #99004d;
+      font-size: 28px;
+      border-bottom: 2px solid #f5c6d6;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .checkout-form label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #660033;
+    }
+
+    .checkout-form input, .checkout-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .payment-icons { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+    .payment-icons img { height: 35px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #f5c6d6; font-size: 16px; }
+    th { color: #99004d; background-color: #ffe6f5; }
+
+    .total { text-align: right; font-weight: bold; font-size: 20px; color: #cc0066; margin-top: 10px; }
+
+    .buttons { text-align: center; margin-top: 0px; }
+    .buttons button {
+      border: none;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+    .buttons button:hover { transform: scale(1.05); }
+    .prev { background-color: #99004d; color: white; }
+    .prev:hover { background-color: #660033; }
+    .next { background-color: #ff99cc; color: #4b004f; }
+    .next:hover { background-color: #ff66b3; }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #ffe6f0;
+      color: #8B004D;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 14px;
+      border-top: 1px solid #f2bfd6;
+    }
+
+    /* ---------- LUXE ANIMATION BLOCK (RIGHT SIDE, UNDER TOTAL) ---------- */
+    .luxury-anim {
+      position: relative;
+      margin-top: 16px;
+      height: 320px;
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(120% 120% at 80% 20%, #b30063 0%, #8B004B 40%, #4B0026 100%);
+      box-shadow:
+        0 12px 30px rgba(139,0,75,0.35),
+        inset 0 0 0 1px rgba(255,215,0,0.25);
+      isolation: isolate;
+    }
+    /* twinkling specks */
+    .luxury-anim::before{
+      content:"";
+      position:absolute; inset:-20%;
+      background-image:
+        radial-gradient(rgba(255,215,0,0.18) 2px, transparent 3px),
+        radial-gradient(rgba(255,255,255,0.08) 1px, transparent 2px);
+      background-size:18px 18px, 24px 24px;
+      background-position:0 0, 10px 10px;
+      animation: twinkle 6s linear infinite;
+      pointer-events:none;
+    }
+    @keyframes twinkle{
+      0%{ transform:translate3d(0,0,0); opacity:.7; }
+      50%{ opacity:1; }
+      100%{ transform:translate3d(-40px,-20px,0); opacity:.7; }
+    }
+
+    /* bottle animation (3s loop) */
+    .bottle {
+      width: 220px; max-width: 70%;
+      z-index: 2;
+      filter:
+        drop-shadow(0 8px 16px rgba(0,0,0,.45))
+        drop-shadow(0 0 24px rgba(255,215,0,.25));
+      transform-origin: center bottom;
+      animation: bottleFloat 3s ease-in-out infinite alternate;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    @keyframes bottleFloat{
+      from{ transform: translateY(2px) scale(1) rotate(-1deg); }
+      to  { transform: translateY(-2px) scale(1.05) rotate(1deg); }
+    }
+
+    /* soft mist spritz */
+    .mist{
+      position:absolute;
+      top: 22%;
+      left: 46%;
+      width: 220px; height: 120px;
+      z-index: 1;
+      background: radial-gradient(closest-side, rgba(255,220,160,.35), transparent 70%);
+      filter: blur(8px);
+      opacity: 0;
+      transform: translateX(-30px) scale(.9);
+      animation: mist 3s ease-in-out infinite;
+      pointer-events:none;
+    }
+    .mist::after{
+      content:"";
+      position:absolute; inset:0;
+      background-image: radial-gradient(rgba(255,230,180,.25) 1px, transparent 1.5px);
+      background-size: 12px 12px;
+      mix-blend-mode: screen;
+      animation: mistSparkle 3s linear infinite;
+    }
+    @keyframes mist{
+      0%   { opacity:0; transform: translateX(-20px) scale(.95); }
+      20%  { opacity:.9; }
+      60%  { opacity:.4; }
+      100% { opacity:0; transform: translateX(80px) scale(1.1); }
+    }
+    @keyframes mistSparkle{
+      from { transform: translateX(0); }
+      to   { transform: translateX(80px); }
+    }
+
+    /* product title glow */
+    .luxury-title{
+      position:absolute; bottom: 14px; left:0; right:0;
+      text-align:center;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color:#FFD700;
+      text-shadow:
+        0 0 6px #FFD700,
+        0 0 14px #FFA500,
+        0 0 22px #FF8C00;
+      animation: titleGlow 1.5s ease-in-out infinite alternate;
+      z-index: 2;
+      font-weight: 700;
+    }
+    @keyframes titleGlow{
+      from { opacity:.85; text-shadow: 0 0 6px #FFD700, 0 0 14px #FFA500, 0 0 22px #FF8C00; }
+      to   { opacity:1;   text-shadow: 0 0 10px #FFD700, 0 0 24px #FFA500, 0 0 36px #FF8C00; }
+    }
+
+    /* responsive */
+    @media (max-width: 900px){
+      .checkout-container{ grid-template-columns: 1fr; }
+      .luxury-anim{ height: 280px; }
+      .bottle{ width: 190px; }
+    }
+  </style>
+</head>
+<body>
+
+<img src="images/logo.png" alt="Souna Perfume Logo" class="logo">
+<div class="brand-name">Souna Perfume</div>
+
+<div class="checkout-container">
+  <div class="checkout-form">
+    <h2>Customer Details</h2>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" required>
+
+      <label for="address">Delivery Address</label>
+      <textarea id="address" rows="4" required></textarea>
+
+      <h2>Payment Method</h2>
+      <div class="payment-icons">
+        <img src="images/visa.png" alt="Visa">
+        <img src="images/mastercard.png" alt="MasterCard">
+        <img src="images/paypal.png" alt="PayPal">
+      </div>
+
+      <label for="card">Card Number</label>
+      <input type="text" id="card" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+
+      <label for="expiry">Expiry Date</label>
+      <input type="month" id="expiry" required>
+
+      <label for="cvv">CVV</label>
+      <input type="text" id="cvv" placeholder="123" required>
+    </form>
+  </div>
+
+  <div class="order-summary">
+    <h2>Your Order</h2>
+    <table id="orderTable">
+      <tr>
+        <th>Product</th>
+        <th>Price (€)</th>
+        <th>Qty</th>
+        <th>Subtotal (€)</th>
+      </tr>
+    </table>
+    <div class="total" id="orderTotal">Total: €0</div>
+
+<video src="hassna.mp4.mp4" 
+       autoplay 
+       muted 
+       loop 
+       playsinline 
+       controls 
+       style="margin-top:50px; max-width:100%; border-radius:12px;">
+</video>
+
+
+</body>
+</html>
+
+  </div>
+</div>
+
+<div class="buttons" style="margin-top:20px; margin-bottom:40px; text-align:center;">
+  <button class="prev" onclick="window.location.href='cart.html'">Previous</button>
+  <button class="next" onclick="window.location.href='contact.html'">Next</button>
+</div>
+
+<footer>
+  &copy; 2025 Souna Perfume. All rights reserved.
+</footer>
+
+ <script>
+  // Get only selected items from cart.html
+  const productsToShow = JSON.parse(localStorage.getItem("selectedCart")) || [];
+
+  function renderOrder() {
+    const orderTable = document.getElementById("orderTable");
+    orderTable.innerHTML = `
+      <tr>
+        <th>Product</th>
+        <th>Price (€)</th>
+        <th>Qty</th>
+        <th>Subtotal (€)</th>
+      </tr>
+    `;
+
+    let total = 0;
+
+    if (productsToShow.length === 0) {
+      const row = orderTable.insertRow();
+      const cell = row.insertCell(0);
+      cell.colSpan = 4;
+      cell.textContent = "No products selected.";
+      cell.style.textAlign = "center";
+    } else {
+      productsToShow.forEach(item => {
+        const row = orderTable.insertRow();
+        row.insertCell(0).textContent = item.name;
+        row.insertCell(1).textContent = item.price.toFixed(2);
+        row.insertCell(2).textContent = item.quantity;
+        row.insertCell(3).textContent = (item.price * item.quantity).toFixed(2);
+        total += item.price * item.quantity;
+      });
+    }
+
+    document.getElementById("orderTotal").textContent = `Total: €${total.toFixed(2)}`;
+  }
+
+  renderOrder();
+</script>
